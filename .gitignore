@@ -1,0 +1,32 @@
+# 照片和视频含真人，只留在本地
+reference/inbox/*
+reference/photos/*
+reference/previews/*
+reference/videos/*
+reference/maps/*
+!reference/**/.gitkeep
+
+# 虚幻自动生成，可以重建
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+*.slnx
+
+# 其他
+__pycache__/
+.pytest_cache/
+.venv/
+.claude/settings.local.json
+.env
+*.pem
+*.key
+
+# 程序生成的贴图和模型中间文件，可以重跑得到
+generated/
+
+# 从 Fab 动作包拷来的假人，只在本机重定向动作时用；许可不许公开分发，需要时从动作包重新拷
+Campus/Content/Characters/UEFN_Mannequin/

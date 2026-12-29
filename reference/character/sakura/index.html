@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>樱与星蝶 · 角色建模参考图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;background:#f4f2f7;color:#362940;font:14px "Microsoft YaHei UI",sans-serif;display:grid;grid-template-columns:222px minmax(0,1fr);grid-template-rows:64px 1fr auto}button,a{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer;text-decoration:none;border-radius:7px;padding:7px 11px;white-space:nowrap}button:hover,a:hover{background:#f2e9f6}button:disabled{opacity:.4;cursor:default;background:transparent}header{grid-column:1/-1;background:white;display:flex;align-items:center;padding:0 22px;gap:14px;border-bottom:1px solid #e4dfeb}h1{font:600 22px SimSun,serif;letter-spacing:2px;white-space:nowrap;margin:0}h1 b{color:#b66e9c;margin-right:10px}#title{font-weight:600;margin-left:auto}#orig{background:#513669;color:#fff}#size{color:#887999;font-size:12px;font-variant-numeric:tabular-nums}nav{grid-row:2/4;min-height:0;background:white;padding:16px 12px;overflow:auto;border-right:1px solid #e4dfeb}nav button{display:flex;align-items:center;gap:11px;font-size:14px;padding:6px 8px;width:100%;margin-bottom:4px;text-align:left}nav img{width:49px;height:52px;background:white;object-fit:contain;border-radius:5px;border:1px solid #ece7f2}nav small{display:block;color:#927a9d;margin-bottom:3px;font:11px Georgia;letter-spacing:1px}button[aria-pressed=true]{background:#eee5f5;color:#6a337e;font-weight:bold}#stage{position:relative;margin:14px;overflow:hidden;touch-action:none;user-select:none;cursor:grab}#stage:active{cursor:grabbing}#sheet{position:absolute;transform-origin:0 0;box-shadow:0 2px 12px #3629400c}#full{display:block;width:100%;height:100%;pointer-events:none}#lines{position:absolute;inset:0;pointer-events:none}#lines div{position:absolute;left:0;right:0;border-top:1px dashed #097987a6}#lines span{position:absolute;left:0;top:-8px;font-size:10px;line-height:16px;color:white;background:#226e79dc;border-radius:0 3px 3px 0;padding:0 4px}footer{border-top:1px solid #e4dfeb;padding:11px 18px;background:white;display:flex;align-items:center;gap:16px;justify-content:space-between}#hint{font-size:13px;line-height:1.65;color:#655570}.controls{display:flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:center}output{width:48px;text-align:center;font-variant-numeric:tabular-nums}#plus,#minus{font-size:19px;padding:5px 10px}#guide{border:1px solid #e4dfeb;margin-left:5px}
+@media(max-width:1080px){footer{flex-direction:column-reverse;gap:3px}#hint{text-align:center}}
+@media(max-width:780px){body{grid-template-columns:1fr;grid-template-rows:52px auto minmax(0,1fr) auto}header{padding:0 10px;gap:8px}h1{font-size:16px}#size,header>span,#title{display:none}#orig{margin-left:auto}nav{display:flex;grid-row:2;padding:5px;gap:3px}nav button{margin:0;padding:7px 10px;width:auto;font-size:13px}nav small,nav img{display:none}#stage{margin:6px}footer{padding:8px}#hint{font-size:12px}}
+</style>
+<header><h1><b>✦</b>樱与星蝶</h1><span>角色建模参考图</span><div id="title"></div><div id="size"></div><a id="orig" target="_blank" rel="noopener">打开原图 ↗</a></header>
+<nav aria-label="切换设定图"></nav>
+<main id="stage"><div id="sheet"><img id="full" alt=""><div id="lines" hidden></div></div></main>
+<footer><div id="hint"></div><div class="controls"><button id="minus" aria-label="缩小">−</button><output id="zoom"></output><button id="plus" aria-label="放大">＋</button><button id="fit">适合窗口</button><button id="guide">辅助线</button></div></footer>
+<script>
+const data=[
+['Illustration','角色立绘','观察微风下的发丝、飘带和裙褶。静止轮廓以全身三视图为准。'],
+['Turnaround','全身三视图','正面、右侧面、背面。滚轮缩放，拖动平移，双击复位。辅助线按正面图标定。',[[13,'发顶'],[118,'眼线'],[198,'肩'],[306,'腰封'],[662,'裙摆'],[1007,'鞋底']]],
+['Face','头部三视图','从正面到斜侧面、侧面。先用眼线和下巴定位，再核对鼻尖与嘴部轮廓。',[[12,'发顶'],[333,'眼线'],[392,'鼻尖'],[439,'唇线'],[509,'下巴']]],
+['Dress','裙装正反面','右图展示长发遮住的后领、腰封排扣和飘带。裙摆从外到内分为紫色花瓣、粉色荷叶边和白色蕾丝。',[[28,'后领'],[239,'腰封'],[320,'腰带'],[852,'蕾丝']]],
+['Hair','长发分束','先确定背面发量和侧面弧度，再对照右上方的分缝与右下方的散发，补出渐粉发尾。'],
+['Hands-Shoes','手部与鞋履','手背和掌心是不同侧的手，叠合时需镜像其中一幅。鞋子依次为正面、外侧和俯视。'],
+['Accessories','配饰与纹样','蝶形发饰戴在角色右侧，正面看位于画面左侧。腰封扣件以裙装正反面为准。'],
+['Expressions','表情近景','左上为开口笑，右上为闭眼笑，左下为惊讶，右下为坚定。可分别观察眉形、眼睑和嘴角。']
+];
+const $=s=>document.querySelector(s),stage=$('#stage'),sheet=$('#sheet'),pic=$('#full'),lines=$('#lines'),guide=$('#guide'),nav=$('nav')
+let x=0,y=0,z=1,base=1,w=0,h=0,drag=null,show=false,active=1
+function draw(){
+ const W=w*z,H=h*z,cw=stage.clientWidth,ch=stage.clientHeight
+ x=W<=cw?(cw-W)/2:Math.max(cw-W,Math.min(0,x))
+ y=H<=ch?(ch-H)/2:Math.max(ch-H,Math.min(0,y))
+ Object.assign(sheet.style,{width:W+'px',height:H+'px',left:x+'px',top:y+'px'})
+ $('#zoom').value=Math.round(z*100)+'%'
+}
+function reset(){if(!w)return;z=base=Math.min(stage.clientWidth/w,stage.clientHeight/h);draw()}
+function scale(k,a=stage.clientWidth/2,b=stage.clientHeight/2){
+ const nz=Math.max(base,Math.min(8,z*k));x=a-(a-x)*nz/z;y=b-(b-y)*nz/z;z=nz;draw()
+}
+function guides(){
+ const marks=data[active][3]||[];guide.disabled=!marks.length;lines.hidden=!show||!marks.length
+ guide.setAttribute('aria-pressed',String(!lines.hidden));lines.replaceChildren()
+ for(const [p,t] of marks){const d=document.createElement('div'),s=document.createElement('span');s.textContent=t;d.style.top=100*p/h+'%';d.append(s);lines.append(d)}
+}
+function select(i){
+ active=i;const [,title,note]=data[i],btn=nav.children[i]
+ for(const n of nav.children)n.setAttribute('aria-pressed',String(n===btn))
+ btn.scrollIntoView({block:'nearest',inline:'nearest'})
+ $('#title').textContent=pic.alt=title;$('#hint').textContent=note
+ pic.onload=()=>{w=pic.naturalWidth;h=pic.naturalHeight;$('#size').textContent=w+' × '+h;guides();reset()}
+ $('#orig').href=pic.src=btn.querySelector('img').src
+}
+data.forEach(([name,title],i)=>{const b=document.createElement('button'),id='0'+(i+1);b.innerHTML='<img alt="" src="'+id+'-'+name+'.png"><span><small>'+id+'</small>'+title+'</span>';b.onclick=()=>select(i);nav.append(b)})
+$('#plus').onclick=()=>scale(1.35);$('#minus').onclick=()=>scale(1/1.35);$('#fit').onclick=reset;guide.onclick=()=>{show=!show;guides()}
+stage.onwheel=e=>{e.preventDefault();const r=stage.getBoundingClientRect();scale(e.deltaY>0?1/1.15:1.15,e.clientX-r.left,e.clientY-r.top)}
+stage.onpointerdown=e=>{drag=[e.clientX-x,e.clientY-y];stage.setPointerCapture(e.pointerId)}
+stage.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];draw()}}
+stage.onlostpointercapture=()=>drag=null;stage.ondblclick=reset
+document.onkeydown=e=>{if(e.key=='ArrowRight')select((active+1)%8);if(e.key=='ArrowLeft')select((active+7)%8);if(e.key=='0')reset()}
+new ResizeObserver(reset).observe(stage);select(1)
+</script>
+</html>
