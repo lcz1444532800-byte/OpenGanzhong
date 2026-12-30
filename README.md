@@ -148,6 +148,13 @@ python tools/gen/gym.py
 
 本公开仓库由开发仓库导出，已移除上述受限素材和本机信息，因此不包含完整的提交历史。导出规则见 `tools/make_public.py`。
 
+## 贡献者
+
+- [@lcz1444532800-byte](https://github.com/lcz1444532800-byte)：项目发起人，负责校园资料与照片、方向决策、还原度把关和验收。
+- [Claude](https://claude.com/claude-code)（Anthropic 的 AI）：负责脚本编写、模型与贴图生成、引擎操作、测试和文档。
+
+欢迎更多贡献者加入。
+
 ## 许可
 
 本项目自制的代码、文档、模型和贴图采用 [MIT 许可](LICENSE)。以下内容不在许可范围内：

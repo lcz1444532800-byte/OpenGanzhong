@@ -26,7 +26,7 @@ TEXT = [(.15, 1.9, [("开放赣中", 132, "Black"), ("赣榆高级中学虚幻�
         (2.5, 3.9, [("现已开源", 190, "Black")]),
         (4.1, 6.9, [("自制代码、模型、贴图", 78, "Bold"), ("可自由使用与二次开发", 78, "Bold")]),
         (7.1, 8.9, [("欢迎共同开发", 118, "Black")]),
-        (9.15, 11, [("GitHub 搜索", 64, "Medium"), ("OpenGanzhong", 102, "Black"), ("项目仍在开发中，暂无可直接游玩的版本", 40, "Medium"), ("校友个人项目，非学校官方", 40, "Medium")])]
+        (9.15, 11, [("GitHub 搜索", 64, "Medium"), ("OpenGanzhong", 102, "Black"), ("项目仍在开发中，暂无可直接游玩的版本", 42, "Bold"), ("校友个人项目，非学校官方", 42, "Bold")])]
 N = sum(s[3] for s in SHOTS) * BAR
 
 
@@ -73,7 +73,8 @@ def frames():
     seq = plan()
     bad = set().union(*(film_cut.stray(t, a, b + 1) for t, a, b, _ in SHOTS))
     print("截错的帧", sorted(bad), flush=True)
-    cards = [(a * BAR, b * BAR, *card(r)) for a, b, r in TEXT]
+    cards = [[a * BAR, b * BAR, *card(r)] for a, b, r in TEXT]
+    cards[-1][3] = np.maximum(cards[-1][3], .62)        # 最后一屏整个压暗，小字才看得清
 
     def one(k):
         q = [(t, i - 1 if (t, i) in bad else i, w) for t, i, w in seq[k]]
@@ -148,7 +149,7 @@ def music(path):
         f.writeframes((y * 32767).astype("<i2").tobytes())
 
 
-def encode(kbps=14000):
+def encode(kbps=8000):
     d = os.path.abspath(DIR)
     s = screen_rec.PS.replace("FILES", f"{d}\\{NAME}.avi").replace("OUTDIR", d).replace("OUTNAME", NAME + ".mp4").replace("RATE", str(kbps * 1000)).replace("::SIZE", "::HD1080p")
     s = s.replace("$p.Audio=$null", rf"""$p.Video.Width={W}; $p.Video.Height={H}
